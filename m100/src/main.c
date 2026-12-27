@@ -18,7 +18,7 @@
 #include "map.h"
 #include "font.h"
 
-#define URL "N:http://api.open-notify.org/iss-now.json"
+#define URL "N:https://api.wheretheiss.at/v1/satellites/25544"
 #define REFRESH_HALF_SECONDS 30          // a fix every 15 seconds
 #define PANEL_X 200                      // the panel: x 200-239, 8 rows of 8 characters
 
@@ -30,7 +30,7 @@ void m100_delay(uint8_t ms);
 void m100_cls(void);
 void m100_cursor(uint8_t on);
 
-static char buf[256];
+static char buf[512];             // the reply is about 330 bytes
 static uint8_t line[40];
 static long lat, lon;                    // hundredths of a degree
 static unsigned long stamp;
